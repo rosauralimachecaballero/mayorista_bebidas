@@ -1,0 +1,29 @@
+﻿@model mayorista_bebidas.Models.Cliente
+
+@{
+    ViewData["Title"] = "Dar de baja cliente";
+}
+
+<h2 class="mb-3 text-warning">Dar de baja cliente</h2>
+
+<div class="alert alert-warning" style="max-width: 600px;">
+    ¿Seguro que deseas dar de baja lógica a <strong>@Model.Nombre</strong> (ID: @Model.Id)? El registro se conservará como <strong>Inactivo</strong> y podrás volver a habilitarlo luego.
+</div>
+
+<dl class="row" style="max-width: 600px;">
+    <dt class="col-sm-3">Teléfono</dt>
+    <dd class="col-sm-9">@(Model.Telefono ?? "-")</dd>
+
+    <dt class="col-sm-3">Email</dt>
+    <dd class="col-sm-9">@(Model.Email ?? "-")</dd>
+
+    <dt class="col-sm-3">Estado actual</dt>
+    <dd class="col-sm-9">@(Model.Activo ? "Activo" : "Inactivo")</dd>
+</dl>
+
+<form asp-action="Delete" method="post" class="d-flex gap-2">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-warning">Confirmar baja</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+</form>
